@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-Stream | My Personal Music Hub</title>
+    <link rel="stylesheet" href="music-style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand-logo">
+                <div class="logo-icon">G</div>
+                <span>G-Stream</span>
+            </div>
+            
+            <nav class="menu">
+                <div class="menu-item active"><i class='bx bxs-compass'></i> Explore</div>
+                <div class="menu-item"><i class='bx bxs-microphone'></i> Artists</div>
+                <div class="menu-item"><i class='bx bxs-album'></i> Albums</div>
+            </nav>
+
+            <div class="library">
+                <p class="label">Personal Library</p>
+                <div class="menu-item"><i class='bx bxs-heart'></i> Favorite Hits</div>
+                <div class="menu-item"><i class='bx bxs-folder-open'></i> Local Files</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="search-container">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="searchInput" placeholder="Search your library..." onkeyup="filterTracks()">
+                </div>
+                <div class="user-profile">
+                    <span>Gokul</span>
+                    <div class="avatar">G</div>
+                </div>
+            </header>
+
+            <section class="display-area">
+                <div class="banner">
+                    <div class="banner-text">
+                        <span>New Release</span>
+                        <h1>Night Drive Essentials</h1>
+                        <button class="play-now-btn">Listen Now</button>
+                    </div>
+                </div>
+
+                <div class="track-list" id="trackList">
+                    <h3>My Collection</h3>
+                    <div class="track-row" onclick="updatePlayer('Neon Lights', 'Digital Dream', 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=400')">
+                        <span class="num">01</span>
+                        <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=100" alt="">
+                        <div class="details"><h4>Neon Lights</h4><p>Digital Dream</p></div>
+                        <span class="time">3:45</span>
+                    </div>
+                    <div class="track-row" onclick="updatePlayer('Cyber City', 'Techno King', 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400')">
+                        <span class="num">02</span>
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=100" alt="">
+                        <div class="details"><h4>Cyber City</h4><p>Techno King</p></div>
+                        <span class="time">4:12</span>
+                    </div>
+                    <div class="track-row" onclick="updatePlayer('Blinding Lights', 'The Weekend', 'https://images.unsplash.com/photo-1619983081563-430f63602796?w=400')">
+    <span class="num">03</span>
+    <img src="https://images.unsplash.com/photo-1619983081563-430f63602796?w=100" alt="Blinding Lights Cover">
+    <div class="details">
+        <h4>Blinding Lights</h4>
+        <p>The Weekend</p>
+    </div>
+    <span class="time">3:20</span>
+</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="player-bar">
+            <div class="current-track">
+                <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=100" id="player-img">
+                <div>
+                    <h4 id="player-title">Neon Lights</h4>
+                    <p id="player-artist">Digital Dream</p>
+                </div>
+            </div>
+
+            <div class="media-controls">
+                <div class="btns">
+                    <i class='bx bx-shuffle'></i>
+                    <i class='bx bx-skip-previous'></i>
+                    <button class="main-play" onclick="togglePlayback()"><i class='bx bx-play' id="playBtn"></i></button>
+                    <i class='bx bx-skip-next'></i>
+                    <i class='bx bx-repeat'></i>
+                </div>
+                <div class="progress-wrap">
+                    <div class="bar"><div class="fill"></div></div>
+                </div>
+            </div>
+
+            <div class="extra-controls">
+                <i class='bx bx-volume-full'></i>
+                <div class="vol-slider"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function filterTracks() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let items = document.getElementsByClassName('track-row');
+            for (let item of items) {
+                let text = item.querySelector('h4').innerText.toLowerCase();
+                item.style.display = text.includes(input) ? "flex" : "none";
+            }
+        }
+
+        function updatePlayer(title, artist, img) {
+            document.getElementById('player-title').innerText = title;
+            document.getElementById('player-artist').innerText = artist;
+            document.getElementById('player-img').src = img;
+        }
+
+        function togglePlayback() {
+            let icon = document.getElementById('playBtn');
+            icon.className = icon.className.includes('play') ? 'bx bx-pause' : 'bx bx-play';
+        }
+    </script>
+</body>
+</html>
